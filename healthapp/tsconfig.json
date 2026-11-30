@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "noImplicitAny": true,
+    "noEmit": true
+  }
+}
+
+// The compiler option noImplicitAny makes it mandatory to have types for all variables used.

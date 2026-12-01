@@ -1,6 +1,7 @@
 import express from 'express';
 import { calculateBmi } from './bmiCalculator.ts';
 import { isNotNumber } from "./utils.ts";
+import { calculator, type Operation } from './calculator.ts';
 
 const app = express();
 
@@ -27,6 +28,23 @@ app.get('/bmi', (req, res) => {
 
   res.json({ height: heightNumber, weight: weightNumber, bmi });
 
+});
+
+app.post('/calculate', (req, res) => {
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment 
+
+  const { value1, value2, op } = req.body;
+
+   if ( !value1 || isNaN(Number(value1)) ) {    
+     return res.status(400).send({ error: '...'});  
+  }
+  
+  const operation = op as Operation;
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument 
+  const result = calculator(Number(value1), Number(value2), operation);
+  
+  return res.send({ result });
 });
 
 const PORT = 3003;

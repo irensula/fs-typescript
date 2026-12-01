@@ -1,3 +1,5 @@
+import { isNotNumber } from "./utils.ts";
+
 interface Result {
   "periodLength": number,
   "trainingDays": number,
@@ -8,7 +10,23 @@ interface Result {
   "average": number
 }
 
-function calculateExercises(hours: number[], target: number): Result {
+interface ExercisesArguments {
+    target: number;
+    hours: number[];
+}
+
+function parseArguments(args: string[]): ExercisesArguments {
+    const target = Number(args[0]);
+    const hours = args.slice(1).map(Number);
+
+    if (hours.some(isNotNumber) || isNotNumber(target)) {
+        throw new Error('Provided values were not numbers!');
+    }
+
+    return { target, hours };
+}
+
+function calculateExercises(target: number, hours: number[]): Result {
     const periodLength = hours.length;
     
     const trainingDays = hours.filter(day => day > 0).length;
@@ -42,5 +60,19 @@ function calculateExercises(hours: number[], target: number): Result {
         "average": average
     }
 }
- 
-console.log(calculateExercises( [3, 0, 2, 4.5, 0, 3, 1], 2 ));
+
+function main() {
+    try {
+        const { target, hours } = parseArguments(process.argv.slice(2));
+        console.log(calculateExercises(target, hours));
+    } catch (error: unknown) {
+        let errorMessage = "Something bad happened.";
+
+        if (error instanceof Error) {
+            errorMessage += " Error: " + error.message;
+        }
+        console.log(errorMessage);
+    }
+}
+
+main();

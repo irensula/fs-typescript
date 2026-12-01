@@ -1,15 +1,23 @@
-const calculateBmi = (h: number, w: number) => {
-    
-const bmi = w / ((h / 100) * (h / 100));
+import { isNotNumber } from "./utils.ts";
 
-  if (bmi < 18.5) {
-    return "Underweight range";
-  } 
-  else if (bmi >= 18.5 && bmi < 24.9 ) {
-    return "Normal range";
-  } else {
-    return "Overweight range";
-  }
+const h = Number(process.argv[2]);
+const w = Number(process.argv[3]);
+
+if (isNotNumber(h) || isNotNumber(w)) {
+    throw new Error('Provided values were not numbers!');
 }
-  
-console.log(calculateBmi(180, 74));
+
+const calculateBmi = (h: number, w: number) => {
+    const bmi = w / ((h / 100) * (h / 100));
+
+      if (bmi < 18.5) {
+        return "Underweight range";
+      } 
+      else if (bmi >= 18.5 && bmi < 24.9 ) {
+        return "Normal range";
+      } else {
+        return "Overweight range";
+      }
+}
+
+console.log(calculateBmi(h, w));

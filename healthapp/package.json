@@ -9,7 +9,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "tsc": "tsc --noEmit",
-    "calculateBmi": "node bmiCalculator.ts"
+    "calculateBmi": "node bmiCalculator.ts",
+    "calculateExercises": "node exerciseCalculator.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -58,7 +58,7 @@ export function calculateExercises(target: number, hours: number[]): Result {
         "ratingDescription": ratingDescription,
         "target": target,
         "average": average
-    }
+    };
 }
 
 function main() {

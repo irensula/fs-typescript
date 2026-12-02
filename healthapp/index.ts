@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { type Request } from 'express';
 import { calculateBmi } from './bmiCalculator.ts';
 import { isNotNumber } from "./utils.ts";
 import { calculator, type Operation } from './calculator.ts';
@@ -31,25 +31,31 @@ app.get('/bmi', (req, res) => {
   res.json({ height: heightNumber, weight: weightNumber, bmi });
 
 });
+interface CalculatorBody {
+  value1: number;
+  value2: number;
+  op: Operation;
+}
 
-app.post('/calculate', (req, res) => {
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment 
-
+app.post('/calculate', (req: Request<unknown, unknown, CalculatorBody>, res) => {
+  
   const { value1, value2, op } = req.body;
 
    if ( !value1 || isNaN(Number(value1)) ) {    
      return res.status(400).send({ error: '...'});  
   }
   
-  const operation = op as Operation;
+  const operation = op;
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument 
   const result = calculator(Number(value1), Number(value2), operation);
   
   return res.send({ result });
 });
-
-app.post('/exercises', (req, res) => {
+interface ExercisesBody {
+  daily_exercises: number[];
+  target: number;
+}
+app.post('/exercises', (req: Request<unknown, unknown, ExercisesBody>, res) => {
   const { daily_exercises, target } = req.body;
 
   if (daily_exercises === undefined || target === undefined) {

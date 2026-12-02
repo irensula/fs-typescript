@@ -6,12 +6,12 @@ export const calculateBmi = (h: number, w: number) => {
       if (bmi < 18.5) {
         return "Underweight range";
       } 
-      else if (bmi >= 18.5 && bmi < 24.9 ) {
+      else if (bmi >= 18.5 && bmi < 24.9) {
         return "Normal range";
       } else {
         return "Overweight range";
       }
-}
+};
 
 if (process.argv[1] === import.meta.filename) {
   const h = Number(process.argv[2]);

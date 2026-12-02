@@ -26,7 +26,7 @@ function parseArguments(args: string[]): ExercisesArguments {
     return { target, hours };
 }
 
-function calculateExercises(target: number, hours: number[]): Result {
+export function calculateExercises(target: number, hours: number[]): Result {
     const periodLength = hours.length;
     
     const trainingDays = hours.filter(day => day > 0).length;

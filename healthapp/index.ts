@@ -2,8 +2,10 @@ import express from 'express';
 import { calculateBmi } from './bmiCalculator.ts';
 import { isNotNumber } from "./utils.ts";
 import { calculator, type Operation } from './calculator.ts';
+import { calculateExercises } from './exerciseCalculator.ts';
 
 const app = express();
+app.use(express.json());
 
 app.get('/ping', (_req, res) => {
   res.send('pong');
@@ -45,6 +47,27 @@ app.post('/calculate', (req, res) => {
   const result = calculator(Number(value1), Number(value2), operation);
   
   return res.send({ result });
+});
+
+app.post('/exercises', (req, res) => {
+  const { daily_exercises, target } = req.body;
+
+  if (daily_exercises === undefined || target === undefined) {
+      res.status(400).json({ error: "parameters missing"});
+      return;
+  }
+
+  if (!Array.isArray(daily_exercises) || daily_exercises.some(isNotNumber) || isNotNumber(target)) {
+      res.status(400).json({ error: "malformatted parameters"});
+      return;
+  }
+
+  const targetNumber = Number(target);
+  const exercises = daily_exercises.map(Number);
+
+  const result = calculateExercises(targetNumber, exercises);
+  
+  res.json({ result });
 });
 
 const PORT = 3003;

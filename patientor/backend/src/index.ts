@@ -1,6 +1,12 @@
 import express from 'express';
-import diagnosisRouter from './routes/diagnosisRouter.ts';
+import cors from 'cors';
+
+import diagnosisRouter from './routes/diagnosis.ts';
+import patientsRouter from './routes/patients.ts';
+
 const app = express();
+
+app.use(cors());
 app.use(express.json());
 
 const PORT = 3000;
@@ -11,6 +17,8 @@ app.get('/api/ping', (_req, res) => {
 });
 
 app.use('/api/diagnosis', diagnosisRouter);
+
+app.use('/api/patients', patientsRouter);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

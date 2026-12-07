@@ -1,4 +1,4 @@
-import diagnosisData from '../../data/diagnosisData.ts';
+import diagnosisData from '../../data/diagnosis.ts';
 
 import type { Diagnosis } from '../types.ts';
 

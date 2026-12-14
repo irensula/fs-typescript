@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export const Weather = {
   Sunny: 'sunny',
   Rainy: 'rainy',
@@ -27,4 +29,15 @@ export interface DiaryEntry {
 
 export type NonSensitiveDiaryEntry = Omit<DiaryEntry, 'comment'>;
 
-export type NewDiaryEntry = Omit<DiaryEntry, 'id'>;
+export const NewEntrySchema = z.object({
+  weather: z.enum(Weather),
+  visibility: z.enum(Visibility),
+  date: z.iso.date(),
+  comment: z.string().optional()
+});
+
+export type NewDiaryEntry = z.infer<typeof NewEntrySchema>;
+
+export interface DiaryEntry extends NewDiaryEntry {
+  id: number;
+}

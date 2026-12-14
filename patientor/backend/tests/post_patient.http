@@ -5,6 +5,6 @@ Content-Type: application/json
   "name": "Test Patient",
   "dateOfBirth": "1990-05-15",
   "ssn": "150590-123A",
-  "gender": "female",
+  "gender": "flower",
   "occupation": "Developer"
 }

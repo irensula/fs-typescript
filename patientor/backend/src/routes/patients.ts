@@ -1,7 +1,7 @@
-import express, { type Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import patientsService from '../services/patientsService.ts';
-import type { NonSensitivePatientsData } from '../types.ts';
-import patientParser from '../utils.ts';
+import type { NewPatient, NonSensitivePatientsData, Patient } from '../types.ts';
+import { newPatientParser, errorMiddleware } from '../middleware.ts';
 
 const router = express.Router();
 
@@ -9,19 +9,11 @@ router.get('/', (_req, res: Response<NonSensitivePatientsData[]>) => {
   res.send(patientsService.getNonSensitivePatentsData());
 });
 
-router.post('/', (req, res) => {
-  try {
-    const newPatient = patientParser.parseNewPatient(req.body);
-    const addedPatient = patientsService.addPatient(newPatient);
+router.post('/', newPatientParser, (req: Request<unknown, unknown, NewPatient>, res: Response<Patient>) => {
+    const addedPatient = patientsService.addPatient(req.body);
     res.json(addedPatient);
+});
 
-  } catch (error: unknown) {
-    let errorMessage = 'Something went wrong.';
-    if (error instanceof Error) {
-      errorMessage += ' Error: ' + error.message;
-    }
-    res.status(400).send(errorMessage);
-  }
-})
+router.use(errorMiddleware);
 
 export default router;

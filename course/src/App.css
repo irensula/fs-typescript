@@ -182,3 +182,11 @@
     border-right-color: var(--border);
   }
 }
+
+.bold {
+  font-weight: 700;
+}
+
+.italic {
+  font-style: italic;
+}

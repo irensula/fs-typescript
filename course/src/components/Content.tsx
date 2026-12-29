@@ -1,22 +1,16 @@
-export interface CoursePart {
-  name: string;
-  exerciseCount: number;
-}
+import type { CoursePart } from "../types";
+import { Part } from "./Part";
 
 interface ContentProps {
   parts: CoursePart[];
 }
 
 export const Content = ({ parts }: ContentProps) => {
-   return (
+  return (
     <div>
-      <ul>
-        {parts.map((part) => (
-          <li key={part.name}>
-            {part.name}: {part.exerciseCount}
-          </li>
-        ))}
-      </ul>
+      {parts.map(part => (
+        <Part key={part.name} {...part} />
+      ))}
     </div>
-    )
+  );
 };
